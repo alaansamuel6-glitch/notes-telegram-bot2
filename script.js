@@ -21,7 +21,7 @@ function handle() {
         users[login] = password;
         localStorage.setItem("users", JSON.stringify(users));
         alert("Аккаунт " + login + " успешно создан!");
-        window.location.href = "index.html";
+        window.location.href = "main.html";
     }
 }
 
