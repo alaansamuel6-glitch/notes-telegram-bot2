@@ -13,7 +13,7 @@ function handle() {
     if (users[login]) {
         if (users[login] === password) {
             alert("С возвращением, " + login + "!");
-            window.location.href = "index.html";
+            window.location.href = "main.html";
         } else {
             alert("Ошибка: этот логин уже занят, или вы ввели неверный пароль!");
         }
