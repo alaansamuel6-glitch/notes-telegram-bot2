@@ -2,15 +2,23 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мой проект</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav class="top-nav">
-        <a href="#">Главная</a>
-        <a href="#">Технологии</a>
-        <a href="#">Экономика</a>
-        <a href="#">Общество</a>
+
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#">Главная</a>
+            <a href="#">Технологии</a>
+            <a href="#">Экономика</a>
+            <a href="#">Общество</a>
         <div class="nav-icons">
             <span>🏠</span>
             <span>🔍</span>
@@ -60,5 +68,43 @@
             </div>
         </section>
     </main>
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        burgerBtn.addEventListener('click', () => {
+        burgerBtn.classList.toggle('active');
+        navLinks.classList.toggle('open');
+        });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+        if (window.innerWidth > 768) return;
+
+        const touchEndX = e.changedTouches[0].clientX;
+        const touchEndY = e.changedTouches[0].clientY;
+
+        const diffX = touchEndX - touchStartX;
+        const diffY = touchEndY - touchStartY;
+
+        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+            if (diffX > 0 && touchStartX < 60) {
+            burgerBtn.classList.add('active');
+            navLinks.classList.add('open');
+            }
+            if (diffX < 0) {
+            burgerBtn.classList.remove('active');
+            navLinks.classList.remove('open');
+            }
+        }
+        }, { passive: true });
+    </script>
 </body>
 </html>
